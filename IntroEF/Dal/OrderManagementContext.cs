@@ -11,7 +11,7 @@ namespace IntroEF.Dal
     public class OrderManagementContext : DbContext
     {
 
-        DbSet<Customer> Customers => Set<Customer>();
+        public DbSet<Customer> Customers => Set<Customer>();
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

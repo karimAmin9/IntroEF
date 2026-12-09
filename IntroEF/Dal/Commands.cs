@@ -10,13 +10,23 @@ public static class Commands
     var customer1 = new Customer("Mayr Immobilien", Rating.B);
     var customer2 = new Customer("Software Solutions", Rating.A);
 
-    await Task.CompletedTask;
-  }
+        await using var db = new OrderManagementContext();
+
+    await db.Customers.AddRangeAsync(customer1, customer2);
+        await db.SaveChangesAsync();
+
+
+    }
 
   public static async Task ListCustomersAsync()
   {
-    await Task.CompletedTask;
-  }
+    await using var db = new OrderManagementContext();
+
+    foreach(var customer in db.Customers)
+    {
+            Console.WriteLine(customer);
+    }
+   }
 
   public static async Task AddOrdersAsync()
   {

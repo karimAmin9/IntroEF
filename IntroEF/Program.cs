@@ -8,3 +8,15 @@ await using (var db = new OrderManagementContext())
 {
     await DatabaseUtil.CreateDatabaseAsync(db, recreate: true);
 }
+
+PrintTitle("Inserts Customers", character: '=');
+await using (var db = new OrderManagementContext())
+{
+    await Commands.AddCustomersAsync();
+}
+
+PrintTitle("List Customers", character: '=');
+await using (var db = new OrderManagementContext())
+{
+    await Commands.ListCustomersAsync();
+}
