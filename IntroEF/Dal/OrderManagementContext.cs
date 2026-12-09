@@ -25,6 +25,8 @@ namespace IntroEF.Dal
             //modelBuilder.Entity<Customer>().Property(c => c.Name).HasColumnName("COL_NAME").IsRequired(true);
 
             modelBuilder.Entity<Customer>().Property(c => c.TotalRevenue).HasPrecision(18, 2);
+
+            modelBuilder.Entity<Customer>().HasOne(c => c.Address).WithOne().HasForeignKey<Customer>();
         }
     }
 }

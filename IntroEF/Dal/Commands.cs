@@ -9,6 +9,7 @@ public static class Commands
   {
     var customer1 = new Customer("Mayr Immobilien", Rating.B);
     var customer2 = new Customer("Software Solutions", Rating.A);
+        customer1.Address = new Address(4020, "Linz", "Hauptstraße 1");
 
         await using var db = new OrderManagementContext();
 
@@ -22,9 +23,16 @@ public static class Commands
   {
     await using var db = new OrderManagementContext();
 
-    foreach(var customer in db.Customers)
+        var customers = await db.Customers.Include(c => c.Address).ToListAsync();
+        
+    foreach (var customer in customers)
     {
             Console.WriteLine(customer);
+
+            if (customer.Address is not null)
+            {
+                Console.WriteLine($"  Address: {customer.Address}");
+            }
     }
    }
 
