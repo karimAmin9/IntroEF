@@ -6,6 +6,17 @@ public class Order(Guid id, string article, DateTimeOffset orderDate, decimal to
     this(Guid.NewGuid(), article, orderDate, totalPrice)
   {
   }
+    private Customer? customer;
+
+    public required Customer Customer
+    {
+        get => customer ?? throw new InvalidOperationException("Customer reference must not be null");
+        set
+        {
+            customer = value ?? throw new ArgumentNullException(nameof(value), "Customer reference must not be null");
+            customer.Orders.Add(this);
+        }
+    }
 
   public Guid Id { get; set; } = id;
 

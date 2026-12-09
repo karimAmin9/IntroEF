@@ -29,6 +29,8 @@ namespace IntroEF.Dal
             //modelBuilder.Entity<Customer>().HasOne(c => c.Address).WithOne().HasForeignKey<Customer>();
 
             modelBuilder.Entity<Customer>().OwnsOne(c => c.Address);
+
+            modelBuilder.Entity<Customer>().HasMany(c => c.Orders).WithOne(o => o.Customer).IsRequired(true);
         }
     }
 }

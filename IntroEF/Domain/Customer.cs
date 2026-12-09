@@ -14,6 +14,8 @@ public class Customer(Guid id, string name, Rating rating)
 
     public Address? Address { get; set; }
 
+    public IList<Order> Orders { get; set; } = [];
+
     public Guid Id { get; set; } = id;
   public string Name { get; set; } = name;
   public Rating Rating { get; set; } = rating;

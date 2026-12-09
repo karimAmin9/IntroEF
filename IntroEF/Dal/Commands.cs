@@ -2,6 +2,7 @@
 
 using IntroEF.Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 public static class Commands
 {
@@ -23,7 +24,7 @@ public static class Commands
   {
     await using var db = new OrderManagementContext();
 
-        var customers = await db.Customers.Include(c => c.Address).ToListAsync();
+        var customers = await db.Customers.Include(c => c.Address).Include(c => c.Orders).ToListAsync();
         
     foreach (var customer in customers)
     {
@@ -33,16 +34,35 @@ public static class Commands
             {
                 Console.WriteLine($"  Address: {customer.Address}");
             }
+
+            if (!customer.Orders.IsNullOrEmpty())
+            {
+                Console.WriteLine("  Orders:");
+                foreach (var order in customer.Orders)
+                {
+                    Console.WriteLine($"    {order}");
+                }
+            }
     }
    }
 
   public static async Task AddOrdersAsync()
   {
-    var order1 = new Order("Surface Book 3", new DateTime(2022, 1, 1), 2850m);
-    var order2 = new Order("Dell Monitor", new DateTime(2022, 2, 2), 250m);
+        await using var db = new OrderManagementContext();
 
-    await Task.CompletedTask;
-  }
+        var customer = await db.Customers.FirstOrDefaultAsync();
+        if (customer is null)
+        {
+            Console.WriteLine("No customer found to add orders.");
+            return;
+        }
+
+        var order1 = new Order("Surface Book 3", new DateTime(2022, 1, 1), 2850m) { Customer = customer };
+    var order2 = new Order("Dell Monitor", new DateTime(2022, 2, 2), 250m){ Customer = customer };
+
+    await db.AddRangeAsync(order1, order2);
+    await db.SaveChangesAsync();
+   }
 
   public static async Task UpdateTotalRevenuesAsync()
   {

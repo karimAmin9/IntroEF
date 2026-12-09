@@ -15,6 +15,12 @@ await using (var db = new OrderManagementContext())
     await Commands.AddCustomersAsync();
 }
 
+PrintTitle("Inserts Orders", character: '=');
+await using (var db = new OrderManagementContext())
+{
+    await Commands.AddOrdersAsync();
+}
+
 PrintTitle("List Customers", character: '=');
 await using (var db = new OrderManagementContext())
 {
