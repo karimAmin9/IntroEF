@@ -26,7 +26,9 @@ namespace IntroEF.Dal
 
             modelBuilder.Entity<Customer>().Property(c => c.TotalRevenue).HasPrecision(18, 2);
 
-            modelBuilder.Entity<Customer>().HasOne(c => c.Address).WithOne().HasForeignKey<Customer>();
+            //modelBuilder.Entity<Customer>().HasOne(c => c.Address).WithOne().HasForeignKey<Customer>();
+
+            modelBuilder.Entity<Customer>().OwnsOne(c => c.Address);
         }
     }
 }
